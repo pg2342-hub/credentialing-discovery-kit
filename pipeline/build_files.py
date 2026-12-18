@@ -163,7 +163,8 @@ def main():
             sub["npi"] = unregistered_npi(rng)
             rec = None
         files.append({"planted": kind, "sub": sub, "rec": rec})
-    for r in leie_hits[:12]:
+    leie_ok = [r for r in leie_hits if primary_role(r) and license_states(r)]
+    for r in leie_ok[:12]:
         sub = base(r)
         files.append({"planted": "oig_excluded", "sub": sub, "rec": r})
     while len(files) < 200:

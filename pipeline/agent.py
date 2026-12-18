@@ -69,7 +69,7 @@ def main():
     reqs = [Request(custom_id=f"{f['id']}-r{k}", params=MessageCreateParamsNonStreaming(
         model=MODEL, max_tokens=4000,
         system=[{"type": "text", "text": SYSTEM, "cache_control": {"type": "ephemeral"}}],
-        output_config={"effort": "high", "format": {"type": "json_schema", "schema": SCHEMA}},
+        output_config={"effort": "medium", "format": {"type": "json_schema", "schema": SCHEMA}},
         messages=[{"role": "user", "content": payload(f)}]))
         for f in files for k in range(1, RUNS + 1)]
     batch = client.messages.batches.create(requests=reqs)
