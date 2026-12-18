@@ -1,0 +1,709 @@
+{
+ "model": "claude-opus-5-5",
+ "turns": [
+  {
+   "who": "interviewer",
+   "text": "Hi, thanks for making time. To start broad: when a recruiter sends you a clinician's file to submit to a hospital, what's the first thing you do with it?",
+   "map": {
+    "summary": "",
+    "role_types": [],
+    "checks": {
+     "npi_format": {
+      "use": false,
+      "on_fail": "hold",
+      "said": ""
+     },
+     "npi_in_registry": {
+      "use": false,
+      "on_fail": "hold",
+      "said": ""
+     },
+     "name_match": {
+      "use": false,
+      "on_fail": "hold",
+      "said": ""
+     },
+     "role_match": {
+      "use": false,
+      "on_fail": "hold",
+      "said": ""
+     },
+     "license_in_assignment_state": {
+      "use": false,
+      "on_fail": "hold",
+      "accept_compact": false,
+      "said": ""
+     },
+     "oig_exclusion": {
+      "use": false,
+      "on_fail": "hold",
+      "said": ""
+     }
+    },
+    "approver": "",
+    "steps_people_keep": [],
+    "open_questions": []
+   }
+  },
+  {
+   "who": "coordinator",
+   "text": "Honestly, the very first thing I do is check the NPI and pull it up in the NPPES registry to make sure it's a real number that actually belongs to this person. If the NPI's off, nothing else matters yet, so that's always step one before I look at anything else in the file."
+  },
+  {
+   "who": "interviewer",
+   "text": "That makes sense as step one. When the NPI doesn't check out, say it's not in the registry or it belongs to someone else, what do you do? Send it straight back to the recruiter, or set it aside for someone to look at?",
+   "map": {
+    "summary": "Coordinator starts every file by looking up the NPI in NPPES to confirm it is real and belongs to the clinician, before reviewing anything else.",
+    "role_types": [],
+    "checks": {
+     "npi_format": {
+      "use": false,
+      "on_fail": "hold",
+      "said": ""
+     },
+     "npi_in_registry": {
+      "use": true,
+      "on_fail": "hold",
+      "said": "The very first thing I do is check the NPI and pull it up in the NPPES registry to make sure it's a real number."
+     },
+     "name_match": {
+      "use": true,
+      "on_fail": "hold",
+      "said": "...make sure it's a real number that actually belongs to this person."
+     },
+     "role_match": {
+      "use": false,
+      "on_fail": "hold",
+      "said": ""
+     },
+     "license_in_assignment_state": {
+      "use": false,
+      "on_fail": "hold",
+      "accept_compact": false,
+      "said": ""
+     },
+     "oig_exclusion": {
+      "use": false,
+      "on_fail": "hold",
+      "said": ""
+     }
+    },
+    "approver": "",
+    "steps_people_keep": [],
+    "open_questions": [
+     "What happens when the NPI is not in NPPES or belongs to someone else: hold or reject?",
+     "What counts as the NPI belonging to this person (exact name, nicknames, maiden names)?"
+    ]
+   }
+  },
+  {
+   "who": "coordinator",
+   "text": "It depends on what's wrong. If it's just mistyped, which is usually why it pulls up someone else, it goes back to the candidate to fix and I hold the file until they do. If the number's not in the registry at all, I hold it and dig into it myself, because that's a bigger red flag."
+  },
+  {
+   "who": "interviewer",
+   "text": "Got it, both get held, just for different reasons. On the name side: what counts as the NPI belonging to this person? For example, if the file says Katie and the registry says Katherine, or she's married and the registry has her old last name, is that okay?",
+   "map": {
+    "summary": "Coordinator starts every file by looking up the NPI in NPPES to confirm it is real and belongs to the clinician. If the NPI pulls up someone else (usually a typo), the file is held and sent back to the candidate to fix. If the NPI isn't in the registry at all, the file is held and the coordinator investigates personally.",
+    "role_types": [],
+    "checks": {
+     "npi_format": {
+      "use": false,
+      "on_fail": "hold",
+      "said": ""
+     },
+     "npi_in_registry": {
+      "use": true,
+      "on_fail": "hold",
+      "said": "If the number's not in the registry at all, I hold it and dig into it myself, because that's a bigger red flag."
+     },
+     "name_match": {
+      "use": true,
+      "on_fail": "hold",
+      "said": "If it's just mistyped, which is usually why it pulls up someone else, it goes back to the candidate to fix and I hold the file until they do."
+     },
+     "role_match": {
+      "use": false,
+      "on_fail": "hold",
+      "said": ""
+     },
+     "license_in_assignment_state": {
+      "use": false,
+      "on_fail": "hold",
+      "accept_compact": false,
+      "said": ""
+     },
+     "oig_exclusion": {
+      "use": false,
+      "on_fail": "hold",
+      "said": ""
+     }
+    },
+    "approver": "Credentialing coordinator (investigates NPIs not found in the registry)",
+    "steps_people_keep": [
+     "Contact the candidate to correct a mistyped NPI and wait for the fix"
+    ],
+    "open_questions": [
+     "What counts as the NPI belonging to this person (exact name, nicknames, maiden or married names)?",
+     "Is the coordinator the approver for all held files, or only NPI-not-found cases?"
+    ]
+   }
+  },
+  {
+   "who": "coordinator",
+   "text": "Katie versus Katherine is totally fine; I'm not going to hold a file over a nickname. A different last name is another story. That's usually a marriage, and I need a name-change document like a marriage certificate before I'll submit, so I hold the file until we get it."
+  },
+  {
+   "who": "interviewer",
+   "text": "Makes sense: nicknames pass, a new last name waits for the paperwork. Next, licensing. When a nurse is going to work in, say, Texas but her license is from another state, how do you handle that? Does a compact multistate license count?",
+   "map": {
+    "summary": "Coordinator starts every file by looking up the NPI in NPPES to confirm it is real and belongs to the clinician. If the NPI pulls up someone else (usually a typo), the file is held and sent back to the candidate to fix. If the NPI isn't in the registry at all, the file is held and the coordinator investigates personally. Nicknames are fine for a name match; a different last name is held until a name-change document such as a marriage certificate is received.",
+    "role_types": [],
+    "checks": {
+     "npi_format": {
+      "use": false,
+      "on_fail": "hold",
+      "said": ""
+     },
+     "npi_in_registry": {
+      "use": true,
+      "on_fail": "hold",
+      "said": "If the number's not in the registry at all, I hold it and dig into it myself, because that's a bigger red flag."
+     },
+     "name_match": {
+      "use": true,
+      "on_fail": "hold",
+      "said": "If it's just mistyped, which is usually why it pulls up someone else, it goes back to the candidate to fix and I hold the file until they do. Katie versus Katherine is totally fine; I'm not going to hold a file over a nickname. A different last name... I need a name-change document like a marriage certificate before I'll submit, so I hold the file until we get it."
+     },
+     "role_match": {
+      "use": false,
+      "on_fail": "hold",
+      "said": ""
+     },
+     "license_in_assignment_state": {
+      "use": false,
+      "on_fail": "hold",
+      "accept_compact": false,
+      "said": ""
+     },
+     "oig_exclusion": {
+      "use": false,
+      "on_fail": "hold",
+      "said": ""
+     }
+    },
+    "approver": "Credentialing coordinator (investigates NPIs not found in the registry)",
+    "steps_people_keep": [
+     "Contact the candidate to correct a mistyped NPI and wait for the fix",
+     "Collect a name-change document (e.g., marriage certificate) when the last name differs from the NPI record"
+    ],
+    "open_questions": [
+     "Is the coordinator the approver for all held files, or only NPI-not-found cases?"
+    ]
+   }
+  },
+  {
+   "who": "coordinator",
+   "text": "Yeah, it can. Texas is a compact state, so if she's an RN or LPN with a multistate license from another compact state, I hold the file and verify that multistate status in Nursys before it goes anywhere. If she doesn't have a Texas license and doesn't qualify that way, it goes back to the recruiter."
+  },
+  {
+   "who": "interviewer",
+   "text": "Clear: a compact multistate license gets held for a Nursys check, and no valid license sends it back to the recruiter. Is anything an automatic no for you? For example, someone showing up on the OIG exclusion list?",
+   "map": {
+    "summary": "Coordinator starts every file by looking up the NPI in NPPES to confirm it is real and belongs to the clinician. If the NPI pulls up someone else (usually a typo), the file is held and sent back to the candidate to fix. If the NPI isn't in the registry at all, the file is held and the coordinator investigates personally. Nicknames are fine for a name match; a different last name is held until a name-change document such as a marriage certificate is received. The clinician needs a license in the assignment state. An RN or LPN with a multistate license from another compact state is held while the coordinator verifies multistate status in Nursys. Without a qualifying license, the file goes back to the recruiter.",
+    "role_types": [
+     "RN",
+     "LPN"
+    ],
+    "checks": {
+     "npi_format": {
+      "use": false,
+      "on_fail": "hold",
+      "said": ""
+     },
+     "npi_in_registry": {
+      "use": true,
+      "on_fail": "hold",
+      "said": "If the number's not in the registry at all, I hold it and dig into it myself, because that's a bigger red flag."
+     },
+     "name_match": {
+      "use": true,
+      "on_fail": "hold",
+      "said": "If it's just mistyped, which is usually why it pulls up someone else, it goes back to the candidate to fix and I hold the file until they do. Katie versus Katherine is totally fine; I'm not going to hold a file over a nickname. A different last name... I need a name-change document like a marriage certificate before I'll submit, so I hold the file until we get it."
+     },
+     "role_match": {
+      "use": false,
+      "on_fail": "hold",
+      "said": ""
+     },
+     "license_in_assignment_state": {
+      "use": true,
+      "on_fail": "reject",
+      "accept_compact": true,
+      "said": "Texas is a compact state, so if she's an RN or LPN with a multistate license from another compact state, I hold the file and verify that multistate status in Nursys before it goes anywhere. If she doesn't have a Texas license and doesn't qualify that way, it goes back to the recruiter."
+     },
+     "oig_exclusion": {
+      "use": false,
+      "on_fail": "hold",
+      "said": ""
+     }
+    },
+    "approver": "Credentialing coordinator (investigates NPIs not found in the registry and verifies compact licenses in Nursys)",
+    "steps_people_keep": [
+     "Contact the candidate to correct a mistyped NPI and wait for the fix",
+     "Collect a name-change document (e.g., marriage certificate) when the last name differs from the NPI record",
+     "Verify multistate compact license status in Nursys for held RN/LPN files"
+    ],
+    "open_questions": [
+     "Is the coordinator the approver for all held files, or only certain cases?",
+     "Does the agency also place NPs and PAs, and is the submitted role checked against the NPI record?"
+    ]
+   }
+  },
+  {
+   "who": "coordinator",
+   "text": "Yep, an OIG exclusion is an automatic no; that file's done. The only gray area is when just the name and state match but the NPI doesn't, because that could be a different person with the same name, so I look into those myself before deciding."
+  },
+  {
+   "who": "interviewer",
+   "text": "Understood: a confirmed exclusion is a hard no, and a same-name hit without a matching NPI gets your own look first. Do you also place NPs or PAs? And do you check that the role on the file matches what the NPI record says, like an LPN submitted as an RN?",
+   "map": {
+    "summary": "Coordinator starts every file by looking up the NPI in NPPES to confirm it is real and belongs to the clinician. If the NPI pulls up someone else (usually a typo), the file is held and sent back to the candidate to fix. If the NPI isn't in the registry at all, the file is held and the coordinator investigates personally. Nicknames are fine for a name match; a different last name is held until a name-change document such as a marriage certificate is received. The clinician needs a license in the assignment state. An RN or LPN with a multistate license from another compact state is held while the coordinator verifies multistate status in Nursys. Without a qualifying license, the file goes back to the recruiter. A confirmed OIG exclusion (NPI matches) is an automatic rejection. If only the name and state match an exclusion record but the NPI does not, the file is held for the coordinator to investigate.",
+    "role_types": [
+     "RN",
+     "LPN"
+    ],
+    "checks": {
+     "npi_format": {
+      "use": false,
+      "on_fail": "hold",
+      "said": ""
+     },
+     "npi_in_registry": {
+      "use": true,
+      "on_fail": "hold",
+      "said": "If the number's not in the registry at all, I hold it and dig into it myself, because that's a bigger red flag."
+     },
+     "name_match": {
+      "use": true,
+      "on_fail": "hold",
+      "said": "If it's just mistyped, which is usually why it pulls up someone else, it goes back to the candidate to fix and I hold the file until they do. Katie versus Katherine is totally fine; I'm not going to hold a file over a nickname. A different last name... I need a name-change document like a marriage certificate before I'll submit, so I hold the file until we get it."
+     },
+     "role_match": {
+      "use": false,
+      "on_fail": "hold",
+      "said": ""
+     },
+     "license_in_assignment_state": {
+      "use": true,
+      "on_fail": "reject",
+      "accept_compact": true,
+      "said": "Texas is a compact state, so if she's an RN or LPN with a multistate license from another compact state, I hold the file and verify that multistate status in Nursys before it goes anywhere. If she doesn't have a Texas license and doesn't qualify that way, it goes back to the recruiter."
+     },
+     "oig_exclusion": {
+      "use": true,
+      "on_fail": "reject",
+      "said": "An OIG exclusion is an automatic no; that file's done. The only gray area is when just the name and state match but the NPI doesn't, because that could be a different person with the same name, so I look into those myself before deciding. (Agent: reject only when the NPI matches the exclusion record; hold for the coordinator when only name and state match.)"
+     }
+    },
+    "approver": "Credentialing coordinator (investigates NPIs not found in the registry, verifies compact licenses in Nursys, and reviews name-only OIG matches)",
+    "steps_people_keep": [
+     "Contact the candidate to correct a mistyped NPI and wait for the fix",
+     "Collect a name-change document (e.g., marriage certificate) when the last name differs from the NPI record",
+     "Verify multistate compact license status in Nursys for held RN/LPN files",
+     "Investigate OIG exclusion records that match only on name and state to rule out a different person"
+    ],
+    "open_questions": [
+     "Is the coordinator the approver for all held files, or does anyone else sign off on exceptions?",
+     "Does the agency also place NPs and PAs, and is the submitted role checked against the NPI record?"
+    ]
+   }
+  },
+  {
+   "who": "coordinator",
+   "text": "Yeah, we place NPs and PAs along with RNs and LPNs, and I always check the role on the file against what the registry says. If a recruiter put RN on someone who's actually an LPN, that's a recruiter mistake, so it goes straight back to them to fix."
+  },
+  {
+   "who": "interviewer",
+   "text": "Got it: a wrong role goes straight back to the recruiter. When a file is on hold, are you the one who makes the final call, or does someone else, like a manager, sign off on exceptions?",
+   "map": {
+    "summary": "Coordinator starts every file by looking up the NPI in NPPES to confirm it is real and belongs to the clinician. If the NPI pulls up someone else (usually a typo), the file is held and sent back to the candidate to fix. If the NPI isn't in the registry at all, the file is held and the coordinator investigates personally. Nicknames are fine for a name match; a different last name is held until a name-change document such as a marriage certificate is received. The role on the file (RN, LPN, NP, PA) must match the registry; a mismatch is a recruiter mistake and goes back to the recruiter. The clinician needs a license in the assignment state. An RN or LPN with a multistate license from another compact state is held while the coordinator verifies multistate status in Nursys. Without a qualifying license, the file goes back to the recruiter. A confirmed OIG exclusion (NPI matches) is an automatic rejection. If only the name and state match an exclusion record but the NPI does not, the file is held for the coordinator to investigate.",
+    "role_types": [
+     "RN",
+     "LPN",
+     "NP",
+     "PA"
+    ],
+    "checks": {
+     "npi_format": {
+      "use": false,
+      "on_fail": "hold",
+      "said": ""
+     },
+     "npi_in_registry": {
+      "use": true,
+      "on_fail": "hold",
+      "said": "If the number's not in the registry at all, I hold it and dig into it myself, because that's a bigger red flag."
+     },
+     "name_match": {
+      "use": true,
+      "on_fail": "hold",
+      "said": "If it's just mistyped, which is usually why it pulls up someone else, it goes back to the candidate to fix and I hold the file until they do. Katie versus Katherine is totally fine; I'm not going to hold a file over a nickname. A different last name... I need a name-change document like a marriage certificate before I'll submit, so I hold the file until we get it."
+     },
+     "role_match": {
+      "use": true,
+      "on_fail": "reject",
+      "said": "I always check the role on the file against what the registry says. If a recruiter put RN on someone who's actually an LPN, that's a recruiter mistake, so it goes straight back to them to fix."
+     },
+     "license_in_assignment_state": {
+      "use": true,
+      "on_fail": "reject",
+      "accept_compact": true,
+      "said": "Texas is a compact state, so if she's an RN or LPN with a multistate license from another compact state, I hold the file and verify that multistate status in Nursys before it goes anywhere. If she doesn't have a Texas license and doesn't qualify that way, it goes back to the recruiter."
+     },
+     "oig_exclusion": {
+      "use": true,
+      "on_fail": "reject",
+      "said": "An OIG exclusion is an automatic no; that file's done. The only gray area is when just the name and state match but the NPI doesn't, because that could be a different person with the same name, so I look into those myself before deciding. (Agent: reject only when the NPI matches the exclusion record; hold for the coordinator when only name and state match.)"
+     }
+    },
+    "approver": "Credentialing coordinator (investigates NPIs not found in the registry, verifies compact licenses in Nursys, and reviews name-only OIG matches)",
+    "steps_people_keep": [
+     "Contact the candidate to correct a mistyped NPI and wait for the fix",
+     "Collect a name-change document (e.g., marriage certificate) when the last name differs from the NPI record",
+     "Verify multistate compact license status in Nursys for held RN/LPN files",
+     "Investigate OIG exclusion records that match only on name and state to rule out a different person"
+    ],
+    "open_questions": [
+     "Is the coordinator the approver for all held files, or does anyone else sign off on exceptions?",
+     "Should the agent run the NPI check-digit test before the registry lookup, and what happens if it fails?"
+    ]
+   }
+  },
+  {
+   "who": "coordinator",
+   "text": "Held files land with me, so I work most of them myself. Anything unusual or outside the normal rules goes to our credentialing manager, Priya, and she signs off on those."
+  },
+  {
+   "who": "interviewer",
+   "text": "Thanks, so you work held files and Priya signs off on anything unusual. Besides the NPI, license, and exclusion checks, what else has to be in the file before you'll submit? Things like drug screens, references, skills checklists, or shot records?",
+   "map": {
+    "summary": "Coordinator starts every file by looking up the NPI in NPPES to confirm it is real and belongs to the clinician. If the NPI pulls up someone else (usually a typo), the file is held and sent back to the candidate to fix. If the NPI isn't in the registry at all, the file is held and the coordinator investigates personally. Nicknames are fine for a name match; a different last name is held until a name-change document such as a marriage certificate is received. The role on the file (RN, LPN, NP, PA) must match the registry; a mismatch is a recruiter mistake and goes back to the recruiter. The clinician needs a license in the assignment state. An RN or LPN with a multistate license from another compact state is held while the coordinator verifies multistate status in Nursys. Without a qualifying license, the file goes back to the recruiter. A confirmed OIG exclusion (NPI matches) is an automatic rejection. If only the name and state match an exclusion record but the NPI does not, the file is held for the coordinator to investigate. Held files go to the coordinator; anything unusual or outside the normal rules goes to the credentialing manager, Priya, for sign-off.",
+    "role_types": [
+     "RN",
+     "LPN",
+     "NP",
+     "PA"
+    ],
+    "checks": {
+     "npi_format": {
+      "use": false,
+      "on_fail": "hold",
+      "said": ""
+     },
+     "npi_in_registry": {
+      "use": true,
+      "on_fail": "hold",
+      "said": "If the number's not in the registry at all, I hold it and dig into it myself, because that's a bigger red flag."
+     },
+     "name_match": {
+      "use": true,
+      "on_fail": "hold",
+      "said": "If it's just mistyped, which is usually why it pulls up someone else, it goes back to the candidate to fix and I hold the file until they do. Katie versus Katherine is totally fine; I'm not going to hold a file over a nickname. A different last name... I need a name-change document like a marriage certificate before I'll submit, so I hold the file until we get it."
+     },
+     "role_match": {
+      "use": true,
+      "on_fail": "reject",
+      "said": "I always check the role on the file against what the registry says. If a recruiter put RN on someone who's actually an LPN, that's a recruiter mistake, so it goes straight back to them to fix."
+     },
+     "license_in_assignment_state": {
+      "use": true,
+      "on_fail": "reject",
+      "accept_compact": true,
+      "said": "Texas is a compact state, so if she's an RN or LPN with a multistate license from another compact state, I hold the file and verify that multistate status in Nursys before it goes anywhere. If she doesn't have a Texas license and doesn't qualify that way, it goes back to the recruiter."
+     },
+     "oig_exclusion": {
+      "use": true,
+      "on_fail": "reject",
+      "said": "An OIG exclusion is an automatic no; that file's done. The only gray area is when just the name and state match but the NPI doesn't, because that could be a different person with the same name, so I look into those myself before deciding. (Agent: reject only when the NPI matches the exclusion record; hold for the coordinator when only name and state match.)"
+     }
+    },
+    "approver": "Credentialing coordinator works held files; anything unusual or outside the normal rules goes to Priya, credentialing manager, for sign-off.",
+    "steps_people_keep": [
+     "Contact the candidate to correct a mistyped NPI and wait for the fix",
+     "Collect a name-change document (e.g., marriage certificate) when the last name differs from the NPI record",
+     "Verify multistate compact license status in Nursys for held RN/LPN files",
+     "Investigate OIG exclusion records that match only on name and state to rule out a different person",
+     "Credentialing manager (Priya) signs off on unusual cases or exceptions outside the normal rules"
+    ],
+    "open_questions": [
+     "Should the agent run the NPI check-digit test before the registry lookup, and what happens if it fails?",
+     "What other file items (drug screen, references, skills checklist, immunizations) must be complete before submission?"
+    ]
+   }
+  },
+  {
+   "who": "coordinator",
+   "text": "Yep, all of that: the drug screen results, two professional references, the skills checklist, immunization records, and a current BLS card. None of those are in any registry, so I go through them by hand, and the file doesn't go out until they're all there."
+  },
+  {
+   "who": "interviewer",
+   "text": "Here's the map: the agent checks NPI, name, role, state license and OIG. Wrong role, no qualifying license, or a confirmed exclusion goes back to the recruiter; other problems hold with you, unusual ones go to Priya. You keep drug screens, references, skills, shots and BLS. Anything wrong? And should the agent catch mistyped NPIs before the lookup?",
+   "map": {
+    "summary": "The coordinator starts every file by looking up the NPI in NPPES to confirm it is real and belongs to the clinician. If the NPI pulls up someone else (usually a typo), the file is held and sent back to the candidate to fix. If the NPI isn't in the registry at all, the file is held for the coordinator to investigate. Nicknames are fine for a name match; a different last name is held until a name-change document such as a marriage certificate is received. The role on the file (RN, LPN, NP, PA) must match the registry; a mismatch is a recruiter mistake and goes back to the recruiter. The clinician needs a license in the assignment state. An RN or LPN with a multistate license from another compact state is held while the coordinator verifies multistate status in Nursys. Without a qualifying license, the file goes back to the recruiter. A confirmed OIG exclusion (NPI matches) is an automatic rejection. If only the name and state match an exclusion record but the NPI does not, the file is held for the coordinator to investigate. Held files go to the coordinator; anything unusual or outside the normal rules goes to the credentialing manager, Priya, for sign-off. The file is not submitted until the drug screen, two professional references, skills checklist, immunization records, and current BLS card are all in, and the coordinator reviews these by hand.",
+    "role_types": [
+     "RN",
+     "LPN",
+     "NP",
+     "PA"
+    ],
+    "checks": {
+     "npi_format": {
+      "use": false,
+      "on_fail": "hold",
+      "said": ""
+     },
+     "npi_in_registry": {
+      "use": true,
+      "on_fail": "hold",
+      "said": "If the number's not in the registry at all, I hold it and dig into it myself, because that's a bigger red flag."
+     },
+     "name_match": {
+      "use": true,
+      "on_fail": "hold",
+      "said": "If it's just mistyped, which is usually why it pulls up someone else, it goes back to the candidate to fix and I hold the file until they do. Katie versus Katherine is totally fine; I'm not going to hold a file over a nickname. A different last name... I need a name-change document like a marriage certificate before I'll submit, so I hold the file until we get it."
+     },
+     "role_match": {
+      "use": true,
+      "on_fail": "reject",
+      "said": "I always check the role on the file against what the registry says. If a recruiter put RN on someone who's actually an LPN, that's a recruiter mistake, so it goes straight back to them to fix."
+     },
+     "license_in_assignment_state": {
+      "use": true,
+      "on_fail": "reject",
+      "accept_compact": true,
+      "said": "Texas is a compact state, so if she's an RN or LPN with a multistate license from another compact state, I hold the file and verify that multistate status in Nursys before it goes anywhere. If she doesn't have a Texas license and doesn't qualify that way, it goes back to the recruiter."
+     },
+     "oig_exclusion": {
+      "use": true,
+      "on_fail": "reject",
+      "said": "An OIG exclusion is an automatic no; that file's done. The only gray area is when just the name and state match but the NPI doesn't, because that could be a different person with the same name, so I look into those myself before deciding. (Agent: reject only when the NPI matches the exclusion record; hold for the coordinator when only name and state match.)"
+     }
+    },
+    "approver": "Credentialing coordinator works held files; anything unusual or outside the normal rules goes to Priya, credentialing manager, for sign-off.",
+    "steps_people_keep": [
+     "Contact the candidate to correct a mistyped NPI and wait for the fix",
+     "Collect a name-change document (e.g., marriage certificate) when the last name differs from the NPI record",
+     "Verify multistate compact license status in Nursys for held RN/LPN files",
+     "Investigate OIG exclusion records that match only on name and state to rule out a different person",
+     "Credentialing manager (Priya) signs off on unusual cases or exceptions outside the normal rules",
+     "Review drug screen results",
+     "Check two professional references",
+     "Review the skills checklist",
+     "Review immunization records",
+     "Confirm a current BLS card",
+     "Hold submission until all of the above documents are in the file"
+    ],
+    "open_questions": [
+     "Should the agent run the NPI check-digit test before the registry lookup, and if it fails, should it be held and sent back to the candidate like other typos?"
+    ]
+   }
+  },
+  {
+   "who": "coordinator",
+   "text": "Mostly right, but a confirmed exclusion doesn't go back to the recruiter; it's a flat no and the file's dead. And yes, have the agent catch a mistyped NPI before the lookup, but those go back to the candidate to fix, not the recruiter, and the file holds until they do."
+  },
+  {
+   "who": "interviewer",
+   "text": "Thanks, fixed. A confirmed exclusion now ends the file outright instead of going back for a fix. A mistyped NPI is caught before the lookup, sent to the candidate to correct, and the file holds until they do. Note: the agent's only hard stop is 'reject,' so I've flagged that exclusions are final. Anything else wrong?",
+   "map": {
+    "summary": "The agent first runs the NPI check-digit test; a mistyped NPI is held and sent back to the candidate to fix. It then looks up the NPI in NPPES. If the NPI pulls up someone else (usually a typo), the file is held and sent back to the candidate. If the NPI isn't in the registry at all, the file is held for the coordinator to investigate. Nicknames are fine for a name match; a different last name is held until a name-change document such as a marriage certificate is received. The role on the file (RN, LPN, NP, PA) must match the registry; a mismatch is a recruiter mistake and goes back to the recruiter. The clinician needs a license in the assignment state. An RN or LPN with a multistate license from another compact state is held while the coordinator verifies multistate status in Nursys. Without a qualifying license, the file goes back to the recruiter. A confirmed OIG exclusion (NPI matches) is a flat no: the file is dead, not returned for correction. If only the name and state match an exclusion record but the NPI does not, the file is held for the coordinator to investigate. Held files go to the coordinator; anything unusual or outside the normal rules goes to the credentialing manager, Priya, for sign-off. The file is not submitted until the drug screen, two professional references, skills checklist, immunization records, and current BLS card are all in, and the coordinator reviews these by hand.",
+    "role_types": [
+     "RN",
+     "LPN",
+     "NP",
+     "PA"
+    ],
+    "checks": {
+     "npi_format": {
+      "use": true,
+      "on_fail": "hold",
+      "said": "Have the agent catch a mistyped NPI before the lookup, but those go back to the candidate to fix, not the recruiter, and the file holds until they do."
+     },
+     "npi_in_registry": {
+      "use": true,
+      "on_fail": "hold",
+      "said": "If the number's not in the registry at all, I hold it and dig into it myself, because that's a bigger red flag."
+     },
+     "name_match": {
+      "use": true,
+      "on_fail": "hold",
+      "said": "If it's just mistyped, which is usually why it pulls up someone else, it goes back to the candidate to fix and I hold the file until they do. Katie versus Katherine is totally fine; I'm not going to hold a file over a nickname. A different last name... I need a name-change document like a marriage certificate before I'll submit, so I hold the file until we get it."
+     },
+     "role_match": {
+      "use": true,
+      "on_fail": "reject",
+      "said": "I always check the role on the file against what the registry says. If a recruiter put RN on someone who's actually an LPN, that's a recruiter mistake, so it goes straight back to them to fix."
+     },
+     "license_in_assignment_state": {
+      "use": true,
+      "on_fail": "reject",
+      "accept_compact": true,
+      "said": "Texas is a compact state, so if she's an RN or LPN with a multistate license from another compact state, I hold the file and verify that multistate status in Nursys before it goes anywhere. If she doesn't have a Texas license and doesn't qualify that way, it goes back to the recruiter."
+     },
+     "oig_exclusion": {
+      "use": true,
+      "on_fail": "reject",
+      "said": "An OIG exclusion is an automatic no; that file's done. A confirmed exclusion doesn't go back to the recruiter; it's a flat no and the file's dead. The only gray area is when just the name and state match but the NPI doesn't, so I look into those myself before deciding. (Agent: on a confirmed NPI match, close the file as final, not a fixable return; hold for the coordinator when only name and state match.)"
+     }
+    },
+    "approver": "Credentialing coordinator works held files; anything unusual or outside the normal rules goes to Priya, credentialing manager, for sign-off.",
+    "steps_people_keep": [
+     "Contact the candidate to correct a mistyped NPI and wait for the fix",
+     "Collect a name-change document (e.g., marriage certificate) when the last name differs from the NPI record",
+     "Verify multistate compact license status in Nursys for held RN/LPN files",
+     "Investigate OIG exclusion records that match only on name and state to rule out a different person",
+     "Credentialing manager (Priya) signs off on unusual cases or exceptions outside the normal rules",
+     "Review drug screen results",
+     "Check two professional references",
+     "Review the skills checklist",
+     "Review immunization records",
+     "Confirm a current BLS card",
+     "Hold submission until all of the above documents are in the file"
+    ],
+    "open_questions": [
+     "The agent's only outcomes are 'hold' and 'reject' (return to recruiter); a confirmed OIG exclusion is recorded as reject but must be treated as a final, dead file. Confirm this is acceptable or whether a separate 'closed' outcome is needed."
+    ]
+   }
+  },
+  {
+   "who": "coordinator",
+   "text": "That looks right to me. The one thing I'd double-check is that the agent holds an RN or LPN with a compact license for me to verify in Nursys instead of treating it as a missing license and kicking it back. And make sure nothing gets submitted until the license check is actually done, because recruiters jumping ahead on that is what gets files bounced by hospitals the next day."
+  },
+  {
+   "who": "interviewer",
+   "text": "Both are covered. An RN or LPN with a compact license is held for you to verify in Nursys, not sent back as a missing license. A held file can't go out, so nothing is submitted until the license check is finished, including your Nursys step. The map is done. Thanks for walking me through it!",
+   "map": {
+    "summary": "The agent first runs the NPI check-digit test; a mistyped NPI is held and sent back to the candidate to fix. It then looks up the NPI in NPPES. If the NPI pulls up someone else (usually a typo), the file is held and sent back to the candidate. If the NPI isn't in the registry at all, the file is held for the coordinator to investigate. Nicknames are fine for a name match; a different last name is held until a name-change document such as a marriage certificate is received. The role on the file (RN, LPN, NP, PA) must match the registry; a mismatch is a recruiter mistake and goes back to the recruiter. The clinician needs a license in the assignment state. An RN or LPN with a multistate license from another compact state is held for the coordinator to verify in Nursys and is never treated as a missing license. Without a qualifying license, the file goes back to the recruiter. No file is submitted until the license check is complete, including any Nursys verification. A confirmed OIG exclusion (NPI matches) is a flat no: the file is dead, not returned for correction. If only the name and state match an exclusion record but the NPI does not, the file is held for the coordinator to investigate. Held files go to the coordinator; anything unusual or outside the normal rules goes to the credentialing manager, Priya, for sign-off. The file is not submitted until the drug screen, two professional references, skills checklist, immunization records, and current BLS card are all in, and the coordinator reviews these by hand.",
+    "role_types": [
+     "RN",
+     "LPN",
+     "NP",
+     "PA"
+    ],
+    "checks": {
+     "npi_format": {
+      "use": true,
+      "on_fail": "hold",
+      "said": "Have the agent catch a mistyped NPI before the lookup, but those go back to the candidate to fix, not the recruiter, and the file holds until they do."
+     },
+     "npi_in_registry": {
+      "use": true,
+      "on_fail": "hold",
+      "said": "If the number's not in the registry at all, I hold it and dig into it myself, because that's a bigger red flag."
+     },
+     "name_match": {
+      "use": true,
+      "on_fail": "hold",
+      "said": "If it's just mistyped, which is usually why it pulls up someone else, it goes back to the candidate to fix and I hold the file until they do. Katie versus Katherine is totally fine; I'm not going to hold a file over a nickname. A different last name... I need a name-change document like a marriage certificate before I'll submit, so I hold the file until we get it."
+     },
+     "role_match": {
+      "use": true,
+      "on_fail": "reject",
+      "said": "I always check the role on the file against what the registry says. If a recruiter put RN on someone who's actually an LPN, that's a recruiter mistake, so it goes straight back to them to fix."
+     },
+     "license_in_assignment_state": {
+      "use": true,
+      "on_fail": "reject",
+      "accept_compact": true,
+      "said": "Texas is a compact state, so if she's an RN or LPN with a multistate license from another compact state, I hold the file and verify that multistate status in Nursys before it goes anywhere. If she doesn't have a Texas license and doesn't qualify that way, it goes back to the recruiter. Make sure the agent holds an RN or LPN with a compact license for me to verify in Nursys instead of treating it as a missing license and kicking it back. Nothing gets submitted until the license check is actually done."
+     },
+     "oig_exclusion": {
+      "use": true,
+      "on_fail": "reject",
+      "said": "An OIG exclusion is an automatic no; that file's done. A confirmed exclusion doesn't go back to the recruiter; it's a flat no and the file's dead. The only gray area is when just the name and state match but the NPI doesn't, so I look into those myself before deciding. (Agent: on a confirmed NPI match, close the file as final, not a fixable return; hold for the coordinator when only name and state match.)"
+     }
+    },
+    "approver": "Credentialing coordinator works held files; anything unusual or outside the normal rules goes to Priya, credentialing manager, for sign-off.",
+    "steps_people_keep": [
+     "Contact the candidate to correct a mistyped NPI and wait for the fix",
+     "Collect a name-change document (e.g., marriage certificate) when the last name differs from the NPI record",
+     "Verify multistate compact license status in Nursys for held RN/LPN files",
+     "Do not submit any file until the license check, including Nursys verification, is complete",
+     "Investigate OIG exclusion records that match only on name and state to rule out a different person",
+     "Credentialing manager (Priya) signs off on unusual cases or exceptions outside the normal rules",
+     "Review drug screen results",
+     "Check two professional references",
+     "Review the skills checklist",
+     "Review immunization records",
+     "Confirm a current BLS card",
+     "Hold submission until all of the above documents are in the file"
+    ],
+    "open_questions": []
+   }
+  }
+ ],
+ "map": {
+  "summary": "The agent first runs the NPI check-digit test; a mistyped NPI is held and sent back to the candidate to fix. It then looks up the NPI in NPPES. If the NPI pulls up someone else (usually a typo), the file is held and sent back to the candidate. If the NPI isn't in the registry at all, the file is held for the coordinator to investigate. Nicknames are fine for a name match; a different last name is held until a name-change document such as a marriage certificate is received. The role on the file (RN, LPN, NP, PA) must match the registry; a mismatch is a recruiter mistake and goes back to the recruiter. The clinician needs a license in the assignment state. An RN or LPN with a multistate license from another compact state is held for the coordinator to verify in Nursys and is never treated as a missing license. Without a qualifying license, the file goes back to the recruiter. No file is submitted until the license check is complete, including any Nursys verification. A confirmed OIG exclusion (NPI matches) is a flat no: the file is dead, not returned for correction. If only the name and state match an exclusion record but the NPI does not, the file is held for the coordinator to investigate. Held files go to the coordinator; anything unusual or outside the normal rules goes to the credentialing manager, Priya, for sign-off. The file is not submitted until the drug screen, two professional references, skills checklist, immunization records, and current BLS card are all in, and the coordinator reviews these by hand.",
+  "role_types": [
+   "RN",
+   "LPN",
+   "NP",
+   "PA"
+  ],
+  "checks": {
+   "npi_format": {
+    "use": true,
+    "on_fail": "hold",
+    "said": "Have the agent catch a mistyped NPI before the lookup, but those go back to the candidate to fix, not the recruiter, and the file holds until they do."
+   },
+   "npi_in_registry": {
+    "use": true,
+    "on_fail": "hold",
+    "said": "If the number's not in the registry at all, I hold it and dig into it myself, because that's a bigger red flag."
+   },
+   "name_match": {
+    "use": true,
+    "on_fail": "hold",
+    "said": "If it's just mistyped, which is usually why it pulls up someone else, it goes back to the candidate to fix and I hold the file until they do. Katie versus Katherine is totally fine; I'm not going to hold a file over a nickname. A different last name... I need a name-change document like a marriage certificate before I'll submit, so I hold the file until we get it."
+   },
+   "role_match": {
+    "use": true,
+    "on_fail": "reject",
+    "said": "I always check the role on the file against what the registry says. If a recruiter put RN on someone who's actually an LPN, that's a recruiter mistake, so it goes straight back to them to fix."
+   },
+   "license_in_assignment_state": {
+    "use": true,
+    "on_fail": "reject",
+    "accept_compact": true,
+    "said": "Texas is a compact state, so if she's an RN or LPN with a multistate license from another compact state, I hold the file and verify that multistate status in Nursys before it goes anywhere. If she doesn't have a Texas license and doesn't qualify that way, it goes back to the recruiter. Make sure the agent holds an RN or LPN with a compact license for me to verify in Nursys instead of treating it as a missing license and kicking it back. Nothing gets submitted until the license check is actually done."
+   },
+   "oig_exclusion": {
+    "use": true,
+    "on_fail": "reject",
+    "said": "An OIG exclusion is an automatic no; that file's done. A confirmed exclusion doesn't go back to the recruiter; it's a flat no and the file's dead. The only gray area is when just the name and state match but the NPI doesn't, so I look into those myself before deciding. (Agent: on a confirmed NPI match, close the file as final, not a fixable return; hold for the coordinator when only name and state match.)"
+   }
+  },
+  "approver": "Credentialing coordinator works held files; anything unusual or outside the normal rules goes to Priya, credentialing manager, for sign-off.",
+  "steps_people_keep": [
+   "Contact the candidate to correct a mistyped NPI and wait for the fix",
+   "Collect a name-change document (e.g., marriage certificate) when the last name differs from the NPI record",
+   "Verify multistate compact license status in Nursys for held RN/LPN files",
+   "Do not submit any file until the license check, including Nursys verification, is complete",
+   "Investigate OIG exclusion records that match only on name and state to rule out a different person",
+   "Credentialing manager (Priya) signs off on unusual cases or exceptions outside the normal rules",
+   "Review drug screen results",
+   "Check two professional references",
+   "Review the skills checklist",
+   "Review immunization records",
+   "Confirm a current BLS card",
+   "Hold submission until all of the above documents are in the file"
+  ],
+  "open_questions": []
+ },
+ "done": true,
+ "tokens": {
+  "input": 89450,
+  "output": 15496
+ }
+}
