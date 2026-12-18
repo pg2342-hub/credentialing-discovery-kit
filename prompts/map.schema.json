@@ -1,0 +1,223 @@
+{
+ "type": "object",
+ "properties": {
+  "reply": {
+   "type": "string"
+  },
+  "done": {
+   "type": "boolean"
+  },
+  "map": {
+   "type": "object",
+   "properties": {
+    "summary": {
+     "type": "string"
+    },
+    "role_types": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "RN",
+       "LPN",
+       "NP",
+       "PA"
+      ]
+     }
+    },
+    "checks": {
+     "type": "object",
+     "properties": {
+      "npi_format": {
+       "type": "object",
+       "properties": {
+        "use": {
+         "type": "boolean"
+        },
+        "on_fail": {
+         "type": "string",
+         "enum": [
+          "hold",
+          "reject"
+         ]
+        },
+        "said": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "use",
+        "on_fail",
+        "said"
+       ],
+       "additionalProperties": false
+      },
+      "npi_in_registry": {
+       "type": "object",
+       "properties": {
+        "use": {
+         "type": "boolean"
+        },
+        "on_fail": {
+         "type": "string",
+         "enum": [
+          "hold",
+          "reject"
+         ]
+        },
+        "said": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "use",
+        "on_fail",
+        "said"
+       ],
+       "additionalProperties": false
+      },
+      "name_match": {
+       "type": "object",
+       "properties": {
+        "use": {
+         "type": "boolean"
+        },
+        "on_fail": {
+         "type": "string",
+         "enum": [
+          "hold",
+          "reject"
+         ]
+        },
+        "said": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "use",
+        "on_fail",
+        "said"
+       ],
+       "additionalProperties": false
+      },
+      "role_match": {
+       "type": "object",
+       "properties": {
+        "use": {
+         "type": "boolean"
+        },
+        "on_fail": {
+         "type": "string",
+         "enum": [
+          "hold",
+          "reject"
+         ]
+        },
+        "said": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "use",
+        "on_fail",
+        "said"
+       ],
+       "additionalProperties": false
+      },
+      "license_in_assignment_state": {
+       "type": "object",
+       "properties": {
+        "use": {
+         "type": "boolean"
+        },
+        "on_fail": {
+         "type": "string",
+         "enum": [
+          "hold",
+          "reject"
+         ]
+        },
+        "accept_compact": {
+         "type": "boolean"
+        },
+        "said": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "use",
+        "on_fail",
+        "accept_compact",
+        "said"
+       ],
+       "additionalProperties": false
+      },
+      "oig_exclusion": {
+       "type": "object",
+       "properties": {
+        "use": {
+         "type": "boolean"
+        },
+        "on_fail": {
+         "type": "string",
+         "enum": [
+          "hold",
+          "reject"
+         ]
+        },
+        "said": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "use",
+        "on_fail",
+        "said"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "required": [
+      "npi_format",
+      "npi_in_registry",
+      "name_match",
+      "role_match",
+      "license_in_assignment_state",
+      "oig_exclusion"
+     ],
+     "additionalProperties": false
+    },
+    "approver": {
+     "type": "string"
+    },
+    "steps_people_keep": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "open_questions": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "summary",
+    "role_types",
+    "checks",
+    "approver",
+    "steps_people_keep",
+    "open_questions"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "required": [
+  "reply",
+  "map",
+  "done"
+ ],
+ "additionalProperties": false
+}
