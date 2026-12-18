@@ -1,0 +1,366 @@
+[
+ {
+  "npi": "1164780169",
+  "first": "Ruben",
+  "middle": "",
+  "last": "Filian",
+  "credential": "PA-C",
+  "status": "A",
+  "enumeration_date": "2012-04-26",
+  "last_updated": "2018-09-19",
+  "taxonomies": [
+   {
+    "code": "363AM0700X",
+    "desc": "Physician Assistant, Medical",
+    "state": "CA",
+    "license": "PA22272",
+    "primary": true
+   }
+  ],
+  "leie": {
+   "excl_type": "1128a1",
+   "excl_date": "20230220",
+   "specialty": "PHYSICIAN ASSISTANT",
+   "state": "SD"
+  }
+ },
+ {
+  "npi": "1619226438",
+  "first": "Lucas",
+  "middle": "Allen",
+  "last": "Fussell",
+  "credential": "NP",
+  "status": "A",
+  "enumeration_date": "2012-09-07",
+  "last_updated": "2014-04-14",
+  "taxonomies": [
+   {
+    "code": "363LF0000X",
+    "desc": "Nurse Practitioner, Family",
+    "state": "VA",
+    "license": "0024170248",
+    "primary": true
+   }
+  ],
+  "leie": {
+   "excl_type": "1128b4",
+   "excl_date": "20260420",
+   "specialty": "NURSE/NURSES AIDE",
+   "state": "PA"
+  }
+ },
+ {
+  "npi": "1174130223",
+  "first": "Joan",
+  "middle": "",
+  "last": "Fonji",
+  "credential": "",
+  "status": "A",
+  "enumeration_date": "2020-09-23",
+  "last_updated": "2020-09-23",
+  "taxonomies": [
+   {
+    "code": "164W00000X",
+    "desc": "Licensed Practical Nurse",
+    "state": "DE",
+    "license": "L2-0023859",
+    "primary": true
+   }
+  ],
+  "leie": {
+   "excl_type": "1128b4",
+   "excl_date": "20260720",
+   "specialty": "NURSE/NURSES AIDE",
+   "state": "TX"
+  }
+ },
+ {
+  "npi": "1447850078",
+  "first": "Heather",
+  "middle": "Lynn",
+  "last": "Penwell",
+  "credential": "BSN, RN",
+  "status": "A",
+  "enumeration_date": "2020-11-01",
+  "last_updated": "2020-11-01",
+  "taxonomies": [
+   {
+    "code": "163W00000X",
+    "desc": "Registered Nurse",
+    "state": "OH",
+    "license": "RN.417076",
+    "primary": true
+   }
+  ],
+  "leie": {
+   "excl_type": "1128a1",
+   "excl_date": "20241020",
+   "specialty": "NURSE/NURSES AIDE",
+   "state": "OH"
+  }
+ },
+ {
+  "npi": "1174730170",
+  "first": "Robert",
+  "middle": "H",
+  "last": "Meadows",
+  "credential": "RN",
+  "status": "A",
+  "enumeration_date": "2007-05-17",
+  "last_updated": "2007-07-08",
+  "taxonomies": [
+   {
+    "code": "163W00000X",
+    "desc": "Registered Nurse",
+    "state": "AK",
+    "license": "26442",
+    "primary": true
+   }
+  ],
+  "leie": {
+   "excl_type": "1128b4",
+   "excl_date": "20240718",
+   "specialty": "NURSE/NURSES AIDE",
+   "state": "FL"
+  }
+ },
+ {
+  "npi": "1912216383",
+  "first": "Yasmine",
+  "middle": "Arquis",
+  "last": "Satcher",
+  "credential": "",
+  "status": "A",
+  "enumeration_date": "2010-10-01",
+  "last_updated": "2010-10-01",
+  "taxonomies": [
+   {
+    "code": "376K00000X",
+    "desc": "Nurse's Aide",
+    "state": "FL",
+    "license": "CNA219296",
+    "primary": true
+   }
+  ],
+  "leie": {
+   "excl_type": "1128a3",
+   "excl_date": "20231019",
+   "specialty": "NURSE/NURSES AIDE",
+   "state": "FL"
+  }
+ },
+ {
+  "npi": "1033378427",
+  "first": "Lillian",
+  "middle": "",
+  "last": "Mccaskill Noble",
+  "credential": "",
+  "status": "A",
+  "enumeration_date": "2008-06-02",
+  "last_updated": "2008-06-02",
+  "taxonomies": [
+   {
+    "code": "164W00000X",
+    "desc": "Licensed Practical Nurse",
+    "state": "PA",
+    "license": "PN264713",
+    "primary": true
+   }
+  ],
+  "leie": {
+   "excl_type": "1128b4",
+   "excl_date": "20251020",
+   "specialty": "NURSE/NURSES AIDE",
+   "state": "PA"
+  }
+ },
+ {
+  "npi": "1396247292",
+  "first": "Rubildo",
+  "middle": "",
+  "last": "Labanino",
+  "credential": "FNP-C",
+  "status": "A",
+  "enumeration_date": "2018-03-06",
+  "last_updated": "2019-05-22",
+  "taxonomies": [
+   {
+    "code": "163WG0000X",
+    "desc": "Registered Nurse, General Practice",
+    "state": "TX",
+    "license": "881960",
+    "primary": false
+   },
+   {
+    "code": "363L00000X",
+    "desc": "Nurse Practitioner",
+    "state": "TX",
+    "license": "AP136885",
+    "primary": true
+   }
+  ],
+  "leie": {
+   "excl_type": "1128b4",
+   "excl_date": "20261119",
+   "specialty": "NURSE PRACTITIONER (",
+   "state": "TX"
+  }
+ },
+ {
+  "npi": "1356975221",
+  "first": "Ursula",
+  "middle": "Shermane",
+  "last": "Horan",
+  "credential": "",
+  "status": "A",
+  "enumeration_date": "2020-02-28",
+  "last_updated": "2020-02-28",
+  "taxonomies": [
+   {
+    "code": "163W00000X",
+    "desc": "Registered Nurse",
+    "state": "TX",
+    "license": "862621",
+    "primary": true
+   }
+  ],
+  "leie": {
+   "excl_type": "1128b4",
+   "excl_date": "20230320",
+   "specialty": "NURSE/NURSES AIDE",
+   "state": "TX"
+  }
+ },
+ {
+  "npi": "1568059897",
+  "first": "Joseph",
+  "middle": "Thomas",
+  "last": "Kinney",
+  "credential": "",
+  "status": "A",
+  "enumeration_date": "2020-12-21",
+  "last_updated": "2020-12-21",
+  "taxonomies": [
+   {
+    "code": "163WG0000X",
+    "desc": "Registered Nurse, General Practice",
+    "state": "FL",
+    "license": "9238803",
+    "primary": true
+   }
+  ],
+  "leie": {
+   "excl_type": "1128b4",
+   "excl_date": "20231120",
+   "specialty": "NURSE/NURSES AIDE",
+   "state": "FL"
+  }
+ },
+ {
+  "npi": "1306572821",
+  "first": "Fakayatu",
+  "middle": "Ibironke",
+  "last": "Agboola",
+  "credential": "",
+  "status": "A",
+  "enumeration_date": "2022-07-27",
+  "last_updated": "2022-07-27",
+  "taxonomies": [
+   {
+    "code": "163W00000X",
+    "desc": "Registered Nurse",
+    "state": "MO",
+    "license": "2021007170",
+    "primary": true
+   }
+  ],
+  "leie": {
+   "excl_type": "1128b4",
+   "excl_date": "20240118",
+   "specialty": "NURSE/NURSES AIDE",
+   "state": "GA"
+  }
+ },
+ {
+  "npi": "1558670794",
+  "first": "Maranda",
+  "middle": "",
+  "last": "Meeks",
+  "credential": "",
+  "status": "A",
+  "enumeration_date": "2010-10-06",
+  "last_updated": "2010-10-06",
+  "taxonomies": [
+   {
+    "code": "164W00000X",
+    "desc": "Licensed Practical Nurse",
+    "state": "KY",
+    "license": "2036359",
+    "primary": true
+   }
+  ],
+  "leie": {
+   "excl_type": "1128b4",
+   "excl_date": "20250720",
+   "specialty": "NURSE/NURSES AIDE",
+   "state": "KY"
+  }
+ },
+ {
+  "npi": "1295054120",
+  "first": "Patricia",
+  "middle": "Mary",
+  "last": "Hobbins-Kemps",
+  "credential": "LPN",
+  "status": "A",
+  "enumeration_date": "2010-05-17",
+  "last_updated": "2010-05-17",
+  "taxonomies": [
+   {
+    "code": "164W00000X",
+    "desc": "Licensed Practical Nurse",
+    "state": "WI",
+    "license": "7016-31",
+    "primary": true
+   }
+  ],
+  "leie": {
+   "excl_type": "1128a1",
+   "excl_date": "20240820",
+   "specialty": "NURSE/NURSES AIDE",
+   "state": "MI"
+  }
+ },
+ {
+  "npi": "1821611765",
+  "first": "Alexis",
+  "middle": "",
+  "last": "Jerels",
+  "credential": "",
+  "status": "A",
+  "enumeration_date": "2020-05-27",
+  "last_updated": "2022-10-25",
+  "taxonomies": [
+   {
+    "code": "171M00000X",
+    "desc": "Case Manager/Care Coordinator",
+    "state": "",
+    "license": "",
+    "primary": false
+   },
+   {
+    "code": "164W00000X",
+    "desc": "Licensed Practical Nurse",
+    "state": "OH",
+    "license": "180994",
+    "primary": true
+   }
+  ],
+  "leie": {
+   "excl_type": "1128a1",
+   "excl_date": "20241020",
+   "specialty": "NURSE/NURSES AIDE",
+   "state": "OH"
+  }
+ }
+]
