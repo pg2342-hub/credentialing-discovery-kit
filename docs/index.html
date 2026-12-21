@@ -1,0 +1,428 @@
+<!doctype html><html lang="en"><head>
+<!-- demo-chrome --><meta name="theme-color" content="#ffffff"><link rel="icon" href="https://pranavgudise.dev/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="https://pranavgudise.dev/kit/demo.css"><!-- /demo-chrome -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Credentialing Discovery Kit</title>
+<meta name="description" content="A discovery interview turns a credentialing coordinator's answers into a process map, and an agent runs that map on 200 clinician files built from the NPI registry and the OIG exclusion list.">
+<style>
+.head{padding:8px 0 0}
+.head h1{margin:40px 0 14px}
+.head .lead{max-width:40em}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:56px;align-items:start;margin-top:8px}
+.side{position:sticky;top:24px;margin-top:64px;display:grid;gap:22px;font-size:14px;color:var(--ink-2)}
+.side h3{margin:0 0 6px;font:500 13px/1.3 var(--sans);color:var(--ink)}
+.side p{margin:0}
+.side nav a{display:block;padding:5px 0;color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--rule-soft)}
+.side nav a:hover{color:var(--ink)}
+.side pre{font-size:12px;margin:6px 0 0;white-space:pre-wrap}
+.point{font-size:17px;max-width:40em;margin:0}
+.seg{display:flex;width:fit-content;max-width:100%;flex-wrap:wrap;gap:2px;padding:3px;border:1px solid var(--rule);border-radius:999px;background:var(--paper)}
+.seg button{min-height:32px;padding:0 13px;border:0;border-radius:999px;background:transparent;color:var(--ink-2);font:500 13px/1 var(--sans);cursor:pointer}
+.seg button[aria-checked=true]{background:var(--ink);color:var(--paper)}
+.seg button:disabled{opacity:.4;cursor:default}
+.n{font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums}
+.note{color:var(--ink-2);font-size:15px;max-width:44em;margin-top:14px}
+
+/* workspace */
+.work{margin:32px 0 0;border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;overflow:hidden}
+.panes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.pane{padding:20px 22px;min-width:0}
+.pane+.pane{border-left:1px solid var(--rule)}
+.phead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.phead h2{all:unset;font:300 22px/1.2 var(--serif)}
+.chat{height:380px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding-right:4px}
+.msg{max-width:88%;padding:10px 13px;border-radius:14px;font-size:14.5px;line-height:1.45;border:1px solid transparent;color:var(--ink);flex:none}
+.msg[data-t]{cursor:pointer}
+.msg.agent{background:var(--paper);border-color:var(--rule);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.coordinator{background:var(--ink);color:var(--paper);align-self:flex-end;border-bottom-right-radius:4px}
+.msg.now{box-shadow:0 0 0 2px var(--green)}
+.msg small{display:block;font:400 11px/1.2 var(--mono);opacity:.7;margin-bottom:4px}
+.live{display:none;margin-top:12px;gap:8px}
+.live.on{display:flex}
+.live textarea{flex:1;min-height:44px;max-height:120px;resize:vertical;padding:10px 12px;border:1px solid var(--rule);border-radius:12px;font:400 14.5px/1.4 var(--sans);background:var(--paper);color:var(--ink)}
+.btn{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);font:500 14px/1 var(--sans);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.hint{font-size:13px;color:var(--ink-2);margin:10px 0 0}
+.typing{align-self:flex-start;font:400 13px var(--mono);color:var(--ink-2)}
+
+.checks{display:grid;gap:8px}
+.chk{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 12px;border:1px solid var(--rule);border-radius:12px;background:var(--paper)}
+.chk.off{background:transparent}
+.chk.off .cname,.chk.off .said{opacity:.5}
+.cname{font-weight:500;font-size:14.5px}
+.said{grid-column:2/-1;font:italic 300 15px/1.35 var(--serif);color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.chk.open .said{display:block}
+.cname{cursor:pointer}
+.said:empty{display:none}
+.sw{position:relative;width:36px;height:22px;flex:none}
+.sw input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.sw span{position:absolute;inset:0;border-radius:999px;background:var(--rule);transition:background .2s}
+.sw span::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--paper);transition:transform .2s}
+.sw input:checked+span{background:var(--green)}
+.sw input:checked+span::after{transform:translateX(14px)}
+.sw input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.cmp{grid-column:2/-1;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2)}
+.cmp input{accent-color:var(--green);width:16px;height:16px}
+.mapfoot{margin-top:12px;font-size:14px;color:var(--ink-2);display:grid;gap:4px}
+.mapfoot b{color:var(--ink);font-weight:500}
+
+/* board */
+.boardwrap{border-bottom:1px solid var(--rule);padding:18px 22px 20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,19em);gap:22px;align-items:start}
+.counts{display:flex;flex-wrap:wrap;gap:6px 26px;margin-bottom:12px}
+.counts div b{display:block;font:300 34px/1 var(--serif);font-variant-numeric:tabular-nums}
+.counts div span{font-size:13px;color:var(--ink-2)}
+.board{display:grid;grid-template-columns:repeat(40,minmax(0,1fr));gap:3px}
+.board .sq{all:unset;box-sizing:border-box;display:block;aspect-ratio:1;border-radius:3px;border:1.5px solid transparent;cursor:pointer;transition:transform .15s}
+.board .sq:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.board .sq.clear{background:var(--green)}
+.board .sq.hold{background:var(--paper);border-color:var(--ink)}
+.board .sq.reject{background:var(--ink)}
+.board .sq.sel{transform:scale(1.25);box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--ink)}
+.sq.changed{animation:pop .4s}
+@keyframes pop{50%{transform:scale(1.3)}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;color:var(--ink-2);font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:12px;height:12px;border-radius:3px;border:1.5px solid transparent}
+.legend .clear{background:var(--green)}.legend .hold{border-color:var(--ink)}.legend .reject{background:var(--ink)}
+.detail{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;font-size:14px;min-height:12em;max-height:330px;overflow-y:auto}
+.detail h3{margin:0 0 2px;font:300 20px/1.2 var(--serif)}
+.detail .sub{color:var(--ink-2);font-size:13px;margin:0 0 10px}
+.badge{display:inline-flex;align-items:center;min-height:24px;padding:0 10px;border-radius:999px;font:500 12px/1 var(--mono);letter-spacing:.04em}
+.badge.clear{background:var(--green-wash);color:var(--green)}
+.badge.hold{border:1.5px solid var(--ink)}
+.badge.reject{background:var(--ink);color:var(--paper)}
+.olist{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:3px}
+.olist li{display:flex;justify-content:space-between;gap:10px;font-size:13px}
+.olist li span:last-child{font-family:var(--mono);font-size:12px}
+.olist li.bad span:last-child{font-weight:600}
+.cnote{margin:10px 0 0;padding-top:10px;border-top:1px solid var(--rule-soft);font-size:13.5px}
+.cnote p{margin:4px 0 0}
+.cnote .out{color:var(--ink-2)}
+
+/* stop bars */
+.stops{border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;padding:18px 22px}
+.stops svg{width:100%;height:auto;display:block}
+.stops text{font-family:var(--sans);font-size:13px;fill:var(--ink)}
+.stops text.num{font-family:var(--mono);font-size:12px;font-variant-numeric:tabular-nums}
+.stops text.dim{fill:var(--ink-2)}
+
+/* name calls */
+.calls{width:100%;border-collapse:collapse;font-size:14px}
+.calls th{text-align:left;font:500 12px/1.3 var(--sans);color:var(--ink-2);padding:8px 10px;border-bottom:1px solid var(--rule)}
+.calls td{padding:10px;border-bottom:1px solid var(--rule-soft);vertical-align:top}
+.votes{display:flex;gap:3px}
+.votes i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--ink)}
+.votes i.pass{background:var(--green);border-color:var(--green)}
+.votes i.fail{background:var(--ink)}
+.ok{color:var(--green);font-weight:500}
+.scroll{overflow-x:auto}
+
+/* value */
+.value{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.value .card{border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;padding:18px 20px}
+.value label{display:block;font-size:14px;margin:0 0 14px}
+.value label span{display:flex;justify-content:space-between;margin-bottom:6px}
+.value label span b{font:500 13px var(--mono)}
+.value input[type=range]{width:100%;accent-color:var(--green)}
+.value .out{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.value .big{font:300 44px/1 var(--serif);font-variant-numeric:tabular-nums}
+.value .out p{margin:6px 0 14px;font-size:14px;opacity:.8}
+.value small{font-size:12.5px;color:var(--ink-2)}
+.keep{columns:2;gap:24px;padding-left:18px;font-size:15px}
+
+@media (max-width:1000px){
+ .board{grid-template-columns:repeat(25,minmax(0,1fr))}
+ .layout{grid-template-columns:minmax(0,1fr);gap:0}
+ .side{position:static;margin-top:48px}
+ .panes{grid-template-columns:minmax(0,1fr)}
+ .pane+.pane{border-left:0;border-top:1px solid var(--rule)}
+ .boardwrap{grid-template-columns:minmax(0,1fr)}
+ .value{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+ .pane,.boardwrap{padding:16px}
+ .board{grid-template-columns:repeat(20,minmax(0,1fr))}
+ .chat{height:340px}
+ .keep{columns:1}
+ .calls .hide-s{display:none}
+}
+@media (prefers-reduced-motion:reduce){.sq,.sw span,.sw span::after{transition:none;animation:none}}
+</style></head><body>
+<!-- demo-chrome --><header class="demo-top"><a class="demo-brand" href="https://pranavgudise.dev/"><svg class="demo-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><g class="n"><path class="f" d="M15.5 8.5 L 13.4 13.4 L 8.5 15.5 L 10.6 10.6 Z"/></g><circle class="p" cx="12" cy="12" r=".7"/></svg><span>Pranav Gudise</span></a><a class="pill" href="https://github.com/pg2342-hub/credentialing-discovery-kit">Code on GitHub</a></header><!-- /demo-chrome -->
+<main>
+
+<div class="head">
+<h1>Credentialing Discovery Kit</h1>
+<p class="lead">An interviewer agent asks a credentialing coordinator how they clear a clinician's file and writes the answers into a process map. A second agent runs that map on 200 clinician files checked against the federal NPI registry and the OIG exclusion list, and holds anything a person should decide.</p>
+</div>
+
+<section class="work" aria-label="Interview, process map and results">
+ <div class="boardwrap">
+  <div>
+   <div class="counts" id="counts"></div>
+   <div class="board" id="board" role="group" aria-label="200 clinician files"></div>
+   <div class="legend"><span><i class="clear"></i>Cleared to submit</span><span><i class="hold"></i>Held for a person</span><span><i class="reject"></i>Sent back</span><span>Change the map and the files re-sort.</span></div>
+  </div>
+  <div class="detail" id="detail" aria-live="polite"></div>
+ </div>
+ <div class="panes">
+  <div class="pane">
+   <div class="phead"><h2>Discovery interview</h2>
+    <div class="seg" role="radiogroup" aria-label="Interview mode">
+     <button type="button" role="radio" aria-checked="true" data-mode="rec">Recorded</button>
+     <button type="button" role="radio" aria-checked="false" data-mode="live" id="liveBtn">You answer</button>
+    </div></div>
+   <div class="chat" id="chat" aria-live="polite"></div>
+   <form class="live" id="liveForm">
+    <textarea id="liveIn" maxlength="1200" rows="2" placeholder="Answer as the coordinator" aria-label="Your answer"></textarea>
+    <button class="btn" id="sendBtn" type="submit">Send</button>
+   </form>
+   <p class="hint" id="hint">A simulated coordinator, Dana, answered the interviewer. Select any question to see the map as it stood then.</p>
+  </div>
+  <div class="pane">
+   <div class="phead"><h2>Process map</h2><button type="button" class="btn ghost" id="resetMap">Reset to interview</button></div>
+   <div class="checks" id="checks"></div>
+   <div class="mapfoot" id="mapfoot"></div>
+  </div>
+ </div>
+</section>
+
+<div class="layout">
+<div class="content">
+ <h2 id="why">Why it matters</h2>
+ <p class="point">Every staffing agency checks the same public sources before a clinician goes to a hospital, but each one has its own rules about what is a hold and what is a hard no. Those rules live in a coordinator's head. The interview gets them out in about ten questions, and the map it writes is the thing the agent runs, so a coordinator who disagrees with a call changes the rule, not the code.</p>
+
+ <h2 id="stops">Where files stop</h2>
+ <div class="stops"><svg id="stopsSvg" role="img" aria-label="Files stopped by each check"></svg></div>
+ <p class="note" id="stopsNote"></p>
+
+ <h2 id="calls">The calls code can't make</h2>
+ <p class="note" id="callsNote"></p>
+ <div class="scroll"><table class="calls" id="calls"><thead><tr><th>File</th><th>Planted</th><th>Three runs</th><th>Result</th><th class="hide-s">The agent's reason</th></tr></thead><tbody></tbody></table></div>
+
+ <h2 id="value">What it is worth</h2>
+ <div class="value">
+  <div class="card">
+   <label><span>Files a month <b id="vF"></b></span><input type="range" id="F" min="50" max="2000" step="50" value="400"></label>
+   <label><span>Minutes a person spends on these checks per file <b id="vM"></b></span><input type="range" id="M" min="4" max="30" step="1" value="12"></label>
+   <label><span>Minutes to review a held file <b id="vR"></b></span><input type="range" id="R" min="2" max="20" step="1" value="6"></label>
+   <small>400 files a month is what the coordinator said. The minutes are assumptions to set from a time study. Pay is the BLS median for human resources specialists, $36.51 an hour (May 2025).</small>
+  </div>
+  <div class="card out" id="valOut"></div>
+ </div>
+
+ <h2 id="people">What people still do</h2>
+ <p class="note">The agent covers the public-source checks. These steps came up in the interview and stay with the team:</p>
+ <ul class="keep" id="keep"></ul>
+</div>
+
+<aside class="side" aria-label="About this build">
+ <nav aria-label="On this page"><a href="#why">Why it matters</a><a href="#stops">Where files stop</a><a href="#calls">The calls code can't make</a><a href="#value">What it is worth</a><a href="#people">What people still do</a></nav>
+ <div><h3>Data</h3><p>Clinician records are real entries from the CMS NPPES NPI registry (December 2026), and exclusions come from the HHS OIG LEIE list. The 200 submissions are generated from those records, with problems planted on purpose (typed NPIs, nicknames, name changes, wrong roles, missing state licenses). The coordinator in the recorded interview is simulated. Names show as initials and NPIs are masked.</p></div>
+ <div><h3>Run it yourself</h3><p>Python 3.11 and an Anthropic API key. The model is Claude Opus 5.5.</p><pre>pip install anthropic
+python pipeline/fetch.py
+python pipeline/build_files.py
+python pipeline/seed_interview.py
+python pipeline/agent.py
+python pipeline/score.py</pre></div>
+ <div><a class="pill" href="https://github.com/pg2342-hub/credentialing-discovery-kit">Code on GitHub</a></div>
+</aside>
+</div>
+</main>
+<script type="module">
+import { CHECKS, decide } from "./engine.js";
+const API = "https://credentialing-interviewer.replit.app/api/interview";
+const LABEL = { npi_format: "NPI is well formed", npi_in_registry: "NPI is in the registry", name_match: "Name matches the record",
+  role_match: "Role matches the record", license_in_assignment_state: "Licensed in the assignment state", oig_exclusion: "Not on the OIG exclusion list" };
+const SHORT = { npi_format: "NPI format", npi_in_registry: "In registry", name_match: "Name", role_match: "Role",
+  license_in_assignment_state: "State license", oig_exclusion: "OIG exclusion" };
+const OUT = { pass: "pass", fail: "fail", unclear: "unclear", compact: "compact state", skipped: "not run" };
+const PLANT = { none: "clean", nickname: "nickname", new_last_name: "new last name", npi_typo: "typed NPI", wrong_role: "wrong role",
+  unlicensed_state: "no state license", compact_state: "compact license", not_in_registry: "NPI not in registry", oig_excluded: "OIG excluded" };
+const VERB = { clear: "CLEARED", hold: "HELD", reject: "SENT BACK" };
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const clone = o => JSON.parse(JSON.stringify(o));
+
+const D = await (await fetch("data.json")).json();
+const S = D.summary;
+let map = clone(D.interview.map), sel = null, last = {};
+const openSet = new Set();
+
+/* ---------- process map ---------- */
+function renderMap() {
+  $("#checks").innerHTML = CHECKS.map(k => {
+    const c = map.checks[k];
+    const cmp = k === "license_in_assignment_state" ? `<label class="cmp"><input type="checkbox" data-k="${k}" data-f="accept_compact" ${c.accept_compact ? "checked" : ""}> Hold compact-state nurses for a multistate check instead</label>` : "";
+    return `<div class="chk ${c.use ? "" : "off"}${openSet.has(k) ? " open" : ""}" data-chk="${k}">
+      <label class="sw"><input type="checkbox" data-k="${k}" data-f="use" ${c.use ? "checked" : ""} aria-label="Use: ${LABEL[k]}"><span></span></label>
+      <span class="cname">${LABEL[k]}</span>
+      <div class="seg" role="radiogroup" aria-label="If ${LABEL[k]} fails">
+        <button type="button" role="radio" data-k="${k}" data-v="hold" aria-checked="${c.on_fail === "hold"}" ${c.use ? "" : "disabled"}>Hold</button>
+        <button type="button" role="radio" data-k="${k}" data-v="reject" aria-checked="${c.on_fail === "reject"}" ${c.use ? "" : "disabled"}>Send back</button>
+      </div>
+      <div class="said">${c.said ? "\u201C" + esc(c.said) + "\u201D" : ""}</div>${cmp}</div>`;
+  }).join("");
+  const oq = (map.open_questions || []).length;
+  $("#mapfoot").innerHTML = `<div>Held files go to <b>${esc(map.approver || "nobody yet")}</b>.</div>` +
+    `<div>Roles in scope: <b>${esc((map.role_types || []).join(", ") || "none yet")}</b></div>` +
+    (oq ? `<div>Open questions: ${map.open_questions.map(esc).join("; ")}</div>` : "");
+  $("#keep").innerHTML = (map.steps_people_keep || []).map(s => `<li>${esc(s)}</li>`).join("") || "<li>None named yet.</li>";
+  renderResults();
+}
+$("#checks").addEventListener("change", e => {
+  const t = e.target; if (!t.dataset.k) return;
+  map.checks[t.dataset.k][t.dataset.f] = t.checked; renderMap();
+});
+$("#checks").addEventListener("click", e => {
+  const nm = e.target.closest(".cname, .said"); if (nm) { const c = nm.closest(".chk"); c.classList.toggle("open"); openSet[c.classList.contains("open") ? "add" : "delete"](c.dataset.chk); return; }
+  const b = e.target.closest("button[data-v]"); if (!b) return;
+  map.checks[b.dataset.k].on_fail = b.dataset.v; renderMap();
+});
+$("#resetMap").addEventListener("click", () => { map = clone(D.interview.map); markTurn(null); renderMap(); });
+
+/* ---------- results ---------- */
+function verdicts() { return D.files.map(f => ({ f, d: decide(f.o, map) })); }
+function renderResults() {
+  const v = verdicts();
+  const n = { clear: 0, hold: 0, reject: 0 };
+  v.forEach(x => n[x.d.verdict]++);
+  $("#counts").innerHTML = `<div><b>${n.clear}</b><span>cleared to submit</span></div><div><b>${n.hold}</b><span>held for a person</span></div><div><b>${n.reject}</b><span>sent back</span></div><div><b>${D.files.length}</b><span>files</span></div>`;
+  const board = $("#board");
+  if (!board.children.length) board.innerHTML = D.files.map((f, i) => `<button type="button" class="sq" data-i="${i}"></button>`).join("");
+  v.forEach((x, i) => {
+    const el = board.children[i];
+    if (last[i] && last[i] !== x.d.verdict) { el.classList.remove("changed"); void el.offsetWidth; el.classList.add("changed"); }
+    last[i] = x.d.verdict;
+    el.className = `sq ${x.d.verdict}${sel === i ? " sel" : ""}${el.classList.contains("changed") ? " changed" : ""}`;
+    el.setAttribute("aria-label", `${x.f.id}, ${x.f.role} in ${x.f.state}: ${VERB[x.d.verdict].toLowerCase()}`);
+  });
+  renderDetail(v); renderStops(v); renderValue(n);
+}
+$("#board").addEventListener("click", e => {
+  const b = e.target.closest(".sq"); if (!b) return;
+  sel = +b.dataset.i; renderResults();
+});
+function renderDetail(v) {
+  if (sel === null) {
+    const first = v.findIndex(x => x.d.verdict !== "clear" && x.f.notes.length);
+    sel = first < 0 ? 0 : first;
+    $("#board").children[sel].classList.add("sel");
+  }
+  const { f, d } = v[sel];
+  const reg = f.reg ? `Registry: ${esc(f.reg.types.join(", ") || "no provider type")}${f.reg.states.length ? ", licensed in " + f.reg.states.join(", ") : ""}` : "Registry: no record for this NPI";
+  const bad = new Set(d.reasons.map(r => r.check));
+  const notes = f.notes.filter(n => map.checks[n.check]?.use).map(n => `<div class="cnote"><b>${SHORT[n.check]}</b><p>${esc(n.coordinator_note)}</p>${n.outside_message ? `<p class="out">Message out: ${esc(n.outside_message)}</p>` : ""}</div>`).join("");
+  $("#detail").innerHTML = `<h3>${f.id} &middot; ${esc(f.who)}</h3>
+    <p class="sub">${f.role} for ${f.state}, NPI ${esc(f.npi)}. ${reg}.</p>
+    <span class="badge ${d.verdict}">${VERB[d.verdict]}</span> <span class="sub">planted: ${PLANT[f.planted] || f.planted}</span>
+    <ul class="olist">${CHECKS.filter(k => map.checks[k].use).map(k => `<li class="${bad.has(k) ? "bad" : ""}"><span>${SHORT[k]}</span><span>${OUT[f.o[k]] || f.o[k]}</span></li>`).join("")}</ul>${notes}`;
+}
+
+/* ---------- signature: stop bars ---------- */
+function renderStops(v) {
+  const rows = CHECKS.map(k => {
+    let h = 0, r = 0;
+    v.forEach(x => x.d.reasons.forEach(z => { if (z.check === k) z.action === "hold" ? h++ : r++; }));
+    return { k, h, r, use: map.checks[k].use };
+  });
+  const W = 640, L = 130, rowH = 34, max = Math.max(10, ...rows.map(x => x.h + x.r)), scale = (W - L - 130) / max;
+  const svg = $("#stopsSvg");
+  svg.setAttribute("viewBox", `0 0 ${W} ${rows.length * rowH + 28}`);
+  svg.innerHTML = rows.map((x, i) => {
+    const y = i * rowH + 6, hw = x.h * scale, rw = x.r * scale;
+    return `<text x="0" y="${y + 16}" class="${x.use ? "" : "dim"}">${SHORT[x.k]}${x.use ? "" : " (off)"}</text>
+      <rect x="${L}" y="${y + 3}" width="${rw}" height="18" rx="3" fill="var(--ink)"/>
+      <rect x="${L + rw + (rw ? 1 : 0)}" y="${y + 3.75}" width="${Math.max(0, hw - 1.5)}" height="16.5" rx="3" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/>
+      <text x="${L + rw + hw + 8}" y="${y + 16}" class="num">${x.r + x.h ? `${x.r} back, ${x.h} held` : "0"}</text>`;
+  }).join("") + `<text x="${L}" y="${rows.length * rowH + 22}" class="num dim">files stopped by each check (a file can trip more than one)</text>`;
+  const held = v.filter(x => x.d.verdict === "hold").length;
+  $("#stopsNote").textContent = `Under the current map, ${held} of ${v.length} files wait for a person. Filled bars are files sent back; outlined bars are files held.`;
+}
+
+/* ---------- name calls ---------- */
+function renderCalls() {
+  const byId = Object.fromEntries(D.files.map(f => [f.id, f]));
+  const cases = D.name_cases.filter(c => c.expected);
+  $("#callsNote").textContent = `Code can see that two names differ; it can't tell whether "Bill" is "William" or whether a new last name is the same nurse. The agent judged all ${S.name_cases} name differences three times each. It matched the planted answer on ${S.name_right} of ${S.name_labeled}, and all three runs agreed on ${S.name_all3_agree}. A nickname clears; a new last name is held for a name-change document.`;
+  $("#calls tbody").innerHTML = cases.map(c => {
+    const f = byId[c.id];
+    const votes = c.votes.map(v => `<i class="${v === "yes" ? "pass" : v === "no" ? "fail" : ""}" title="${v}"></i>`).join("");
+    const okay = c.got === c.expected;
+    return `<tr><td class="n">${c.id}</td><td>${PLANT[c.planted]}</td><td><span class="votes">${votes}</span></td>
+      <td class="${okay ? "ok" : ""}">${c.got === "pass" ? "same person" : c.got === "unclear" ? "hold" : "different"}${okay ? "" : " (expected " + c.expected + ")"}</td><td class="hide-s">${esc(f.why)}</td></tr>`;
+  }).join("") + (cases.length > 8 ? `<tr class="more"><td colspan="5"><button type="button" class="btn ghost" id="moreCalls">Show all ${cases.length}</button></td></tr>` : "");
+  [...$("#calls tbody").rows].forEach((r, i) => { if (i >= 8 && !r.classList.contains("more")) r.hidden = true; });
+  $("#moreCalls")?.addEventListener("click", e => { [...$("#calls tbody").rows].forEach(r => r.hidden = false); e.target.closest("tr").remove(); });
+}
+
+/* ---------- value model ---------- */
+function renderValue(n) {
+  const F = +$("#F").value, M = +$("#M").value, R = +$("#R").value, total = D.files.length;
+  $("#vF").textContent = F; $("#vM").textContent = M + " min"; $("#vR").textContent = R + " min";
+  const hr = n.hold / total, perFile = D.cost.usd / total;
+  const hours = F * (M - hr * R) / 60, dollars = hours * 36.51, api = F * perFile;
+  $("#valOut").innerHTML = `<div class="big">${Math.round(hours)} hours</div><p>of coordinator time back each month, after reviewing the ${Math.round(hr * 100)}% of files the map holds</p>
+    <div class="big">$${Math.round((dollars - api) * 12).toLocaleString()}</div><p>a year in staff time, net of about $${api.toFixed(0)} a month in model cost ($${perFile.toFixed(3)} a file on this run, three judgment runs per flagged file)</p>`;
+}
+["#F", "#M", "#R"].forEach(s => $(s).addEventListener("input", () => renderResults()));
+
+/* ---------- interview ---------- */
+const chat = $("#chat");
+function bubble(t, i) {
+  return `<div class="msg ${t.who}" ${i !== undefined && t.map ? `data-t="${i}" tabindex="0" role="button"` : ""}><small>${t.who === "agent" ? "Interviewer" : "Coordinator"}</small>${esc(t.text)}</div>`;
+}
+function markTurn(i) { chat.querySelectorAll(".msg").forEach(m => m.classList.toggle("now", m.dataset.t == i && i !== null)); }
+function showRecorded() {
+  chat.innerHTML = D.interview.turns.map(bubble).join("");
+  chat.scrollTop = 0;
+}
+chat.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches(".msg[data-t]")) { e.preventDefault(); e.target.click(); } });
+chat.addEventListener("click", e => {
+  const b = e.target.closest(".msg[data-t]"); if (!b || mode !== "rec") return;
+  map = clone(D.interview.turns[+b.dataset.t].map); markTurn(b.dataset.t); renderMap();
+});
+let mode = "rec", msgs = [], busy = false;
+const EMPTY = { summary: "", role_types: [], approver: "", steps_people_keep: [], open_questions: [],
+  checks: Object.fromEntries(CHECKS.map(k => [k, k === "license_in_assignment_state" ? { use: false, on_fail: "hold", accept_compact: false, said: "" } : { use: false, on_fail: "hold", said: "" }])) };
+document.querySelectorAll("[data-mode]").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("[data-mode]").forEach(x => x.setAttribute("aria-checked", String(x === b)));
+  mode = b.dataset.mode;
+  $("#liveForm").classList.toggle("on", mode === "live");
+  if (mode === "rec") {
+    $("#hint").textContent = "A simulated coordinator, Dana, answered the interviewer. Select any question to see the map as it stood then.";
+    map = clone(D.interview.map); showRecorded(); renderMap();
+  } else {
+    $("#hint").textContent = "You are the coordinator. Answer the way your team really works; the map on the right fills in as you go. Runs on Claude Opus 5.5.";
+    msgs = []; map = clone(EMPTY); chat.innerHTML = ""; renderMap();
+    ask("Hi. I run credentialing. Go ahead.", true);
+  }
+}));
+async function ask(text, silent) {
+  if (busy) return; busy = true; $("#sendBtn").disabled = true;
+  msgs.push({ role: "user", content: text });
+  if (!silent) chat.insertAdjacentHTML("beforeend", bubble({ who: "coordinator", text }));
+  chat.insertAdjacentHTML("beforeend", `<span class="typing" id="typing">Interviewer is thinking&hellip;</span>`);
+  chat.scrollTop = chat.scrollHeight;
+  try {
+    const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: msgs }) });
+    if (!r.ok) throw new Error(r.status === 429 ? "busy" : "http " + r.status);
+    const j = await r.json();
+    msgs.push({ role: "assistant", content: JSON.stringify(j) });
+    map = j.map; renderMap();
+    chat.insertAdjacentHTML("beforeend", bubble({ who: "agent", text: j.reply }));
+  } catch (e) {
+    msgs.pop();
+    chat.insertAdjacentHTML("beforeend", `<span class="typing">${e.message === "busy" ? "The live interviewer has hit its hourly limit. The recorded interview still works." : "The live interviewer did not answer. Try again, or use the recorded interview."}</span>`);
+  }
+  $("#typing")?.remove(); chat.scrollTop = chat.scrollHeight; busy = false; $("#sendBtn").disabled = false;
+}
+$("#liveForm").addEventListener("submit", e => {
+  e.preventDefault(); const t = $("#liveIn").value.trim(); if (!t) return;
+  $("#liveIn").value = ""; ask(t);
+});
+$("#liveIn").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("#liveForm").requestSubmit(); } });
+
+showRecorded(); renderMap(); renderCalls();
+</script><!-- demo-chrome --><footer class="demo-foot"><span>A working build by <a href="https://pranavgudise.dev/">Pranav Gudise</a>. Synthetic or public data only.</span><a href="https://github.com/pg2342-hub/credentialing-discovery-kit">github.com/pg2342-hub/credentialing-discovery-kit</a></footer><!-- /demo-chrome -->
+</body></html>
