@@ -218,7 +218,7 @@
 
 <aside class="side" aria-label="About this build">
  <nav aria-label="On this page"><a href="#why">Why it matters</a><a href="#stops">Where files stop</a><a href="#calls">The calls code can't make</a><a href="#value">What it is worth</a><a href="#people">What people still do</a></nav>
- <div><h3>Data</h3><p>Clinician records are real entries from the CMS NPPES NPI registry (December 2026), and exclusions come from the HHS OIG LEIE list. The 200 submissions are generated from those records, with problems planted on purpose (typed NPIs, nicknames, name changes, wrong roles, missing state licenses). The coordinator in the recorded interview is simulated. Names show as initials and NPIs are masked.</p></div>
+ <div><h3>Data</h3><p>Clinician records are real entries from the CMS NPPES NPI registry (December 2026), and exclusions come from the HHS OIG LEIE list. The 200 submissions are generated from those records, with problems planted on purpose (typed NPIs, nicknames, name changes, wrong roles, missing state licenses). The coordinator in the recorded interview is simulated. Last names show as initials (first names stay, since nickname calls need them), and NPIs and license numbers are masked.</p></div>
  <div><h3>Run it yourself</h3><p>Python 3.11 and an Anthropic API key. The model is Claude Opus 5.5.</p><pre>pip install anthropic
 python pipeline/fetch.py
 python pipeline/build_files.py
