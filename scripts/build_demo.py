@@ -25,6 +25,8 @@ def scrubber(raw):
         for w in re.split(r"[\s-]+", part or ""):
             if len(w) > 1:
                 names.add(w)
+    licenses = sorted({t["license"] for t in (raw["rec"] or {}).get("taxonomies", []) if t.get("license")}
+                      | {l for l in [(raw["rec"] or {}).get("leie", {}) and None] if l}, key=len, reverse=True)
     pat = re.compile(r"\b(" + "|".join(re.escape(n) for n in sorted(names, key=len, reverse=True)) + r")\b",
                      re.I) if names else None
 
@@ -32,7 +34,11 @@ def scrubber(raw):
         if not text:
             return text
         text = re.sub(r"\b\d{6}(\d{4})\b", "\u2022\u2022\u2022\u2022\u2022\u2022\\1", text)
+        for lic in licenses:
+            if len(lic) >= 3:
+                text = re.sub(re.escape(lic), "\u2022\u2022\u2022", text, flags=re.I)
         text = re.sub(r"#\s?[A-Z0-9-]{4,}", "#\u2022\u2022\u2022", text)
+        text = re.sub(r"(?<![\d-])(?!(?:19|20)\d{2}-\d{2}-\d{2})\d[\d-]{4,}\d(?![\d-])", "\u2022\u2022\u2022", text)
         return pat.sub(lambda m: m.group(0)[0].upper() + ".", text) if pat else text
     return scrub
 

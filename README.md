@@ -17,7 +17,7 @@ A discovery interview turns a credentialing coordinator's answers into a process
 - The simulated interview finished in 11 interviewer turns and produced a map with all six checks, a named approver and 12 steps that stay with people. It also surfaced a gap: the coordinator treats a confirmed OIG match as a dead file, not a fixable send-back, which a two-outcome map can't express.
 - Under that map: 120 files cleared, 40 held, 40 sent back. Every verdict matched the planted problem (200 of 200).
 - Name judgment: 22 of 22 correct (nicknames cleared, new last names held), all three runs agreeing on all 22.
-- One real same-name, same-state OIG record surfaced on a clean file and was held for review.
+- One real same-name, same-state OIG record surfaced on a file with no planted OIG problem and was held for review.
 - Model cost: about $1.02 for 94 files x 3 judgment runs, plus at most $0.67 for the seed interview.
 
 ## Run it yourself
